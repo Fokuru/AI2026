@@ -1,4 +1,9 @@
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
 public class Network {
     Neuron first = new Neuron();
@@ -115,9 +120,44 @@ public class Network {
         }
     }
 
+    /**
+     * Reads CSV file into a 2D list of strings
+     */
+    public static List<List<String>> readCSV(String filePath) {
+        List<List<String>> data = new ArrayList<>();
+
+        try (BufferedReader br = new BufferedReader(new FileReader(filePath))) {
+            String line;
+            while ((line = br.readLine()) != null) {
+                data.add(Arrays.asList(line.split(",")));
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+        return data;
+    }
+
+
     public static void main(String [] args){
-        Network network = new Network();
-        Double prediction = network.predict(2.2, 30.5);
-        System.out.println("prediction: " + prediction);
+        ArrayList<double[]> data = new ArrayList<double[]>();
+    	data.add(new double[]{115/365, 66/150});
+    	data.add(new double[]{20/365, 32/150});
+    	data.add(new double[]{325/365, 29/150});
+      	data.add(new double[]{200/365,88/150});
+    	ArrayList<Double> answers = new ArrayList<Double>();
+
+        List<List<String>> raw = readCSV("/workspaces/AI2026/Pokédex.csv");
+        for (int i = 1; i <raw.size(); i++) {
+            double baseTotal = Double.parseDouble(raw.get(i).get(12));
+
+    	    answers.addAll(Arrays.asList(0.0,1.0,1.0,0.0));  
+        }
+    	Network network = new Network();
+    	network.train(data, answers);
+
+    	//Try making some predictions:
+    	System.out.println("Should give no "+network.predict(167/365, 73/150));
+    	System.out.println("Should give yes "+network.predict(30/365, 25/150));
     }
 }
