@@ -772,7 +772,8 @@ id,name,ability,type,classfication,hp,attack,defense,sp_attack,sp_defense,speed,
 771,Pyukumuku,Innards Out,water,Sea Cucumber Pokemon,55,60,130,30,130,5,771,60,0.3,1.2,7,0,50,800000,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/771.png
 772,Type: Null,Battle Armor,normal,Synthetic Pokemon,95,95,95,95,95,59,772,3,1.9,120.5,7,0,,1250000,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/772.png
 773,Silvally,RKS System,normal,Synthetic Pokemon,95,95,95,95,95,95,773,3,2.3,100.5,7,0,,1250000,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/773.png
-774,Minior,Shields Down,rock,Meteor Pokemon,60,100,60,100,60,120,774,30 (Meteorite)255 (Core),0.3,40,7,0,,1059860,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/774.png
+774,Minior Meteorite,Shields Down,rock,Meteor Pokemon,60,100,60,100,60,120,774,30,0.3,40,7,0,,1059860,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/774.png
+774,Minior Core,Shields Down,rock,Meteor Pokemon,60,100,60,100,60,120,774,255,0.3,40,7,0,,1059860,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/774.png
 775,Komala,Comatose,normal,Drowsing Pokemon,65,115,65,75,95,65,775,45,0.4,19.9,7,0,50,1250000,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/775.png
 776,Turtonator,Shell Armor,fire,Blast Turtle Pokemon,60,78,135,91,85,36,776,70,2,212,7,0,50,1000000,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/776.png
 777,Togedemaru,Iron Barbs,electric,Roly-Poly Pokemon,65,98,63,40,73,96,777,180,0.3,3.3,7,0,50,1000000,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/777.png
