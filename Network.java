@@ -90,11 +90,11 @@ public class Network {
                 // ----- Output neuron -----
 
                 double predictionLoss = 2 * error;
-                double predDerivitive = Neuron.sigmoidDerivative(z3);
+                double predDerivitive = Neuron.sigmoidDerivative(z5);
 
                 // Gradients for output neuron weights
-                double grad_out_w1 = predictionLoss * predDerivitive * firstOut;
-                double grad_out_w2 = predictionLoss * predDerivitive * secondOut;
+                double grad_out_w1 = predictionLoss * predDerivitive * thirdOut;
+                double grad_out_w2 = predictionLoss * predDerivitive * fourthOut;
                 double grad_out_b  = predictionLoss * predDerivitive;
 
                 // ----- Hidden neurons -----
@@ -105,23 +105,23 @@ public class Network {
                 double dz4 = Neuron.sigmoidDerivative(z4);
 
                 // Gradients for hidden neuron 1
-                double grad_h1_w1 = predictionLoss * predDerivitive * out.w1 * dz1 * x1;
-                double grad_h1_w2 = predictionLoss * predDerivitive * out.w1 * dz1 * x2;
-                double grad_h1_b  = predictionLoss * predDerivitive * out.w1 * dz1;
+                double grad_h1_w1 = predictionLoss * predDerivitive * fourth.w1 * dz1 * x1;
+                double grad_h1_w2 = predictionLoss * predDerivitive * fourth.w1 * dz1 * x2;
+                double grad_h1_b  = predictionLoss * predDerivitive * fourth.w1 * dz1;
 
                 // Gradients for hidden neuron 2
-                double grad_h2_w1 = predictionLoss * predDerivitive * out.w2 * dz2 * x1;
-                double grad_h2_w2 = predictionLoss * predDerivitive * out.w2 * dz2 * x2;
-                double grad_h2_b  = predictionLoss * predDerivitive * out.w2 * dz2;
+                double grad_h2_w1 = predictionLoss * predDerivitive * fourth.w2 * dz2 * x1;
+                double grad_h2_w2 = predictionLoss * predDerivitive * fourth.w2 * dz2 * x2;
+                double grad_h2_b  = predictionLoss * predDerivitive * fourth.w2 * dz2;
 
                 // Gradients for hidden neuron 3
-                double grad_h3_w1 = predictionLoss * predDerivitive * out.w1 * dz3 * x1;
-                double grad_h3_w2 = predictionLoss * predDerivitive * out.w1 * dz3 * x2;
+                double grad_h3_w1 = predictionLoss * predDerivitive * out.w1 * dz3 * firstOut;
+                double grad_h3_w2 = predictionLoss * predDerivitive * out.w1 * dz3 * secondOut;
                 double grad_h3_b  = predictionLoss * predDerivitive * out.w1 * dz3;
 
                 // Gradients for hidden neuron 4
-                double grad_h4_w1 = predictionLoss * predDerivitive * out.w2 * dz4 * x1;
-                double grad_h4_w2 = predictionLoss * predDerivitive * out.w2 * dz4 * x2;
+                double grad_h4_w1 = predictionLoss * predDerivitive * out.w2 * dz4 * firstOut;
+                double grad_h4_w2 = predictionLoss * predDerivitive * out.w2 * dz4 * secondOut;
                 double grad_h4_b  = predictionLoss * predDerivitive * out.w2 * dz4;
 
                 // =========================
@@ -166,10 +166,6 @@ public class Network {
 
     public static void main(String [] args){
         ArrayList<double[]> data = new ArrayList<double[]>();
-    	// data.add(new double[]{115/365, 66/150});
-    	// data.add(new double[]{20/365, 32/150});
-    	// data.add(new double[]{325/365, 29/150});
-      	// data.add(new double[]{200/365,88/150});
     	ArrayList<Double> answers = new ArrayList<Double>();
 
         List<List<String>> raw = readCSV("/workspaces/AI2026/Pokédex.csv");
@@ -184,14 +180,14 @@ public class Network {
 
             data.add(new double[]{experienceGrowth/1640000, captureRate/255});
 
-    	    answers.add(Double.parseDouble(raw.get(i).get(16)));  
+    	    answers.add(Double.parseDouble(raw.get(i).get(16))); 
         }
     	Network network = new Network();
     	network.train(data, answers);
 
     	//Try making some predictions:
-    	System.out.println("Wartortle should give 0 "+ network.predict(1059860, 45));
-        System.out.println("Latias should give 1 "+ network.predict(1250000, 3));
+    	System.out.println("Wartortle should give 0 "+ network.predict(1059860/1640000, 45/255));
+        System.out.println("Latias should give 1 "+ network.predict(1250000/1640000, 3/255));
     	// System.out.println("Should give yes "+network.predict(30/365, 25/150));
         
     }
